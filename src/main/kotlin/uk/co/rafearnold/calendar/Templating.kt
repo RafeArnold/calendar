@@ -138,7 +138,7 @@ object PebbleEngineFactory {
     fun create(hotReloading: Boolean): PebbleEngine =
         if (hotReloading) {
             PebbleEngine.Builder().cacheActive(false)
-                .loader(FileLoader().apply { prefix = "src/main/resources" }).build()
+                .loader(FileLoader("src/main/resources")).build()
         } else {
             PebbleEngine.Builder().cacheActive(true).loader(ClasspathLoader()).build()
         }
