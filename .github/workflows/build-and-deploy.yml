@@ -1,5 +1,6 @@
 name: Build and deploy
 on:
+  workflow_dispatch:
   pull_request:
     types:
       - closed
@@ -11,15 +12,15 @@ jobs:
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: corretto
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew shadowJar
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v5
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           push: false
           tags: calendar:latest
@@ -36,11 +37,11 @@ jobs:
     needs:
       - build
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: app-image
           path: distfiles
-      - uses: appleboy/scp-action@v0.1.7
+      - uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
@@ -48,7 +49,7 @@ jobs:
           source: distfiles/*
           target: ~/projects/calendar/
           strip_components: 1
-      - uses: appleboy/ssh-action@v1.0.3
+      - uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
