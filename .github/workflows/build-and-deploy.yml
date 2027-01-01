@@ -29,6 +29,11 @@ jobs:
           path: /tmp/calendar.tar
           retention-days: 1
 
+  test:
+    needs:
+      - build
+    uses: .github/workflows/test.yml
+
   deploy:
     runs-on: ubuntu-latest
     needs:
