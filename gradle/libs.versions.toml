@@ -1,0 +1,47 @@
+[versions]
+bouncycastle = "1.84"
+flyway = "12.3.0"
+flyway-plugin = "12.4.0"
+google-api-client = "2.9.0"
+http4k = "6.61.0.0"
+jackson = "2.21.2"
+java-jwt = "4.5.1"
+jetty = "12.1.8"
+jooq = "3.21.2"
+kotlin = "2.3.21"
+kotlinter = "5.4.2"
+logback = "1.5.32"
+node-gradle = "7.1.0"
+pebble = "4.1.1"
+playwright = "1.66.1"
+shadow = "8.3.0"
+sqlite-jdbc = "3.53.0.0"
+wiremock = "4.0.0-beta.32"
+
+[libraries]
+bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
+flyway-core = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+google-api-client = { module = "com.google.api-client:google-api-client", version.ref = "google-api-client" }
+http4k-bom = { module = "org.http4k:http4k-bom", version.ref = "http4k" }
+http4k-core = { module = "org.http4k:http4k-core" }
+http4k-server-jetty = { module = "org.http4k:http4k-server-jetty" }
+http4k-template-core = { module = "org.http4k:http4k-template-core" }
+jackson-module-kotlin = { module = "com.fasterxml.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
+java-jwt = { module = "com.auth0:java-jwt", version.ref = "java-jwt" }
+jetty-ee10-servlet = { module = "org.eclipse.jetty.ee10:jetty-ee10-servlet", version.ref = "jetty" }
+jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
+junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+pebble = { module = "io.pebbletemplates:pebble", version.ref = "pebble" }
+playwright = { module = "com.microsoft.playwright:playwright", version.ref = "playwright" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
+wiremock = { module = "org.wiremock:wiremock", version.ref = "wiremock" }
+
+[plugins]
+flyway = { id = "org.flywaydb.flyway", version.ref = "flyway-plugin" }
+jooq-codegen = { id = "org.jooq.jooq-codegen-gradle", version.ref = "jooq" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
+node-gradle = { id = "com.github.node-gradle.node", version.ref = "node-gradle" }
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
