@@ -1,7 +1,6 @@
 [versions]
 bouncycastle = "1.84"
-flyway = "12.3.0"
-flyway-plugin = "12.4.0"
+flyway = "12.4.0"
 google-api-client = "2.9.0"
 http4k = "6.61.0.0"
 jackson = "2.21.2"
@@ -39,7 +38,7 @@ sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
 wiremock = { module = "org.wiremock:wiremock", version.ref = "wiremock" }
 
 [plugins]
-flyway = { id = "org.flywaydb.flyway", version.ref = "flyway-plugin" }
+flyway = { id = "org.flywaydb.flyway", version.ref = "flyway" }
 jooq-codegen = { id = "org.jooq.jooq-codegen-gradle", version.ref = "jooq" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
