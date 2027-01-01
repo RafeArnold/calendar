@@ -118,11 +118,11 @@ data class ImpersonationToken(
 )
 
 data class ImpersonationPayload(
-    @JsonProperty(value = "impersonator", required = true)
+    @get:JsonProperty(value = "impersonator", required = true)
     val impersonatorEmail: String,
-    @JsonProperty(value = "impersonated", required = true)
+    @get:JsonProperty(value = "impersonated", required = true)
     val impersonatedEmail: String,
-    @JsonProperty(value = "exp", required = true)
+    @get:JsonProperty(value = "exp", required = true)
     val expirationTimeSeconds: Long,
 )
 
