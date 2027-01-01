@@ -1334,7 +1334,7 @@ class EndToEndTests {
         val monthImage = getByTestId("month-image")
         val formattedMonth = month.format(DateTimeFormatter.ofPattern("yyyy-MM"))
         assertThat(monthImage).hasAttribute("src", "/assets/month-images/$formattedMonth.jpg")
-        request().get(server.uri(monthImage.getAttribute("src")).toASCIIString()).let { response ->
+        request().get(server.uri(monthImage.getAttribute("src")!!).toASCIIString()).let { response ->
             assertThat(response).isOK()
             assertContentEquals(assetsDir.resolve("month-images/$formattedMonth.jpg").readBytes(), response.body())
         }
