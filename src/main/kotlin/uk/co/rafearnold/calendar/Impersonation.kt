@@ -100,7 +100,7 @@ fun impersonatedUserFilter(
                         userRepository.getByEmail(email = token.payload.impersonatedEmail)
                             ?: throw InvalidImpersonationTokenException()
                     next(impersonatedUser(impersonatedUser0, request))
-                } catch (e: InvalidImpersonationTokenException) {
+                } catch (_: InvalidImpersonationTokenException) {
                     Response(OK).with(htmxRedirect(location = "/")).with(stopImpersonating)
                 }
             } else {
@@ -118,11 +118,11 @@ data class ImpersonationToken(
 )
 
 data class ImpersonationPayload(
-    @JsonProperty(value = "impersonator", required = true)
+    @get:JsonProperty(value = "impersonator", required = true)
     val impersonatorEmail: String,
-    @JsonProperty(value = "impersonated", required = true)
+    @get:JsonProperty(value = "impersonated", required = true)
     val impersonatedEmail: String,
-    @JsonProperty(value = "exp", required = true)
+    @get:JsonProperty(value = "exp", required = true)
     val expirationTimeSeconds: Long,
 )
 
