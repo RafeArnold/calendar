@@ -106,8 +106,17 @@ tasks.withType<LintTask> {
     exclude("/uk/co/rafearnold/calendar/jooq")
 }
 
+val installPlaywrightBrowsers = tasks.register<JavaExec>("installPlaywrightBrowsers") {
+    description = "Installs the browsers used by the tests"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass = "com.microsoft.playwright.CLI"
+    args = listOf("install", "chromium")
+}
+
 tasks.test {
     useJUnitPlatform()
+    dependsOn(installPlaywrightBrowsers)
+    environment("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1")
 }
 
 kotlin {
