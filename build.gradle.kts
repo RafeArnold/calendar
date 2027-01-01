@@ -5,17 +5,17 @@ import java.nio.file.Path
 
 buildscript {
     dependencies {
-        classpath("org.xerial:sqlite-jdbc:3.53.0.0")
+        classpath(libs.sqlite.jdbc)
     }
 }
 
 plugins {
-    kotlin("jvm") version "2.3.21"
-    id("org.jmailen.kotlinter") version "5.4.2"
-    id("com.github.node-gradle.node") version "7.1.0"
-    id("org.flywaydb.flyway") version "12.4.0"
-    id("org.jooq.jooq-codegen-gradle") version "3.21.2"
-    id("com.gradleup.shadow") version "8.3.0"
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlinter)
+    alias(libs.plugins.node.gradle)
+    alias(libs.plugins.flyway)
+    alias(libs.plugins.jooq.codegen)
+    alias(libs.plugins.shadow)
     application
 }
 
@@ -42,30 +42,30 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("org.http4k:http4k-bom:6.61.0.0"))
-    implementation("org.http4k:http4k-core")
-    implementation("org.http4k:http4k-server-jetty")
-    implementation("org.http4k:http4k-template-core")
+    implementation(platform(libs.http4k.bom))
+    implementation(libs.http4k.core)
+    implementation(libs.http4k.server.jetty)
+    implementation(libs.http4k.template.core)
 
-    implementation("io.pebbletemplates:pebble:4.1.1")
+    implementation(libs.pebble)
 
-    implementation("org.jooq:jooq:3.21.2")
-    implementation("org.flywaydb:flyway-core:12.3.0")
-    implementation("org.xerial:sqlite-jdbc:3.53.0.0")
+    implementation(libs.jooq)
+    implementation(libs.flyway.core)
+    implementation(libs.sqlite.jdbc)
 
-    implementation("com.google.api-client:google-api-client:2.9.0")
+    implementation(libs.google.api.client)
 
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.21.2")
+    implementation(libs.jackson.module.kotlin)
 
-    implementation("ch.qos.logback:logback-classic:1.5.32")
+    implementation(libs.logback.classic)
 
-    testImplementation(kotlin("test"))
-    testImplementation("org.junit.jupiter:junit-jupiter-params")
-    testImplementation("com.microsoft.playwright:playwright:1.66.1")
-    testImplementation("org.wiremock:wiremock:4.0.0-beta.32")
-    testRuntimeOnly("org.eclipse.jetty.ee10:jetty-ee10-servlet:12.1.8")
-    testImplementation("com.auth0:java-jwt:4.5.1")
-    testImplementation("org.bouncycastle:bcpkix-jdk18on:1.84")
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.playwright)
+    testImplementation(libs.wiremock)
+    testRuntimeOnly(libs.jetty.ee10.servlet)
+    testImplementation(libs.java.jwt)
+    testImplementation(libs.bouncycastle.bcpkix)
 }
 
 val dbFile: Path = Files.createTempFile("calendar", ".db")
