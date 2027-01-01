@@ -100,7 +100,7 @@ fun impersonatedUserFilter(
                         userRepository.getByEmail(email = token.payload.impersonatedEmail)
                             ?: throw InvalidImpersonationTokenException()
                     next(impersonatedUser(impersonatedUser0, request))
-                } catch (e: InvalidImpersonationTokenException) {
+                } catch (_: InvalidImpersonationTokenException) {
                     Response(OK).with(htmxRedirect(location = "/")).with(stopImpersonating)
                 }
             } else {
