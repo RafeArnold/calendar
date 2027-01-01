@@ -130,7 +130,8 @@ node {
     }
 }
 
-task("buildCss", NpxTask::class) {
+tasks.register("buildCss", NpxTask::class) {
+    description = "Generates the CSS assets required for the frontend"
     command = "@tailwindcss/cli"
     args = listOf(
         "-i", "./src/main/resources/input.css",
