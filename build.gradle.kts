@@ -1,7 +1,5 @@
 import com.github.gradle.node.npm.task.NpxTask
 import org.jmailen.gradle.kotlinter.tasks.LintTask
-import java.nio.file.Files
-import java.nio.file.Path
 
 buildscript {
     dependencies {
@@ -68,9 +66,9 @@ dependencies {
     testImplementation(libs.bouncycastle.bcpkix)
 }
 
-val dbFile: Path = Files.createTempFile("calendar", ".db")
-    .also { it.toFile().deleteOnExit() }
-val dbUrl: String = "jdbc:sqlite:${dbFile.toAbsolutePath()}"
+val dbFile = layout.buildDirectory.file("jooq/schema.db").get().asFile
+val dbUrl: String = "jdbc:sqlite:${dbFile.absolutePath}"
+val migrations = layout.projectDirectory.dir("src/main/resources/db/migration")
 
 flyway {
     url = dbUrl
@@ -93,8 +91,19 @@ jooq {
     }
 }
 
+tasks.flywayMigrate {
+    inputs.dir(migrations)
+    outputs.file(dbFile)
+    outputs.cacheIf { true }
+    doFirst {
+        dbFile.delete()
+        dbFile.parentFile.mkdirs()
+    }
+}
+
 tasks.jooqCodegen {
     dependsOn("flywayMigrate")
+    inputs.dir(migrations)
 }
 
 tasks.compileKotlin {
